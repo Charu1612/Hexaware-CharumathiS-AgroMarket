@@ -1,0 +1,56 @@
+USE BankFundsTransfer;
+
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+START TRANSACTION;
+
+UPDATE Accounts
+SET balance = balance - 1000
+WHERE account_id = 101;
+
+SELECT * FROM Accounts
+WHERE account_id = 101;
+
+-- Do not commit yet
+
+USE BankFundsTransfer;
+
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+START TRANSACTION;
+
+SELECT balance
+FROM Accounts
+WHERE account_id = 101;
+
+COMMIT;
+
+SELECT balance
+FROM Accounts
+WHERE account_id = 101;
+
+COMMIT;
+
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+
+START TRANSACTION;
+
+SELECT balance
+FROM Accounts
+WHERE account_id = 101;
+
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+
+START TRANSACTION;
+
+UPDATE Accounts
+SET balance = balance - 500
+WHERE account_id = 101;
+
+COMMIT;
+
+SELECT balance
+FROM Accounts
+WHERE account_id = 101;
+
+COMMIT;
