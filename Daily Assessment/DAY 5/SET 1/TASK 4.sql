@@ -1,15 +1,38 @@
-SELECT
-    h.hub_id,
-    h.hub_name,
-    (
-        SELECT MAX(s1.shipping_cost)
-        FROM Shipments s1
-        WHERE s1.origin_hub_id = h.hub_id
-        AND s1.shipping_cost < (
-            SELECT MAX(s2.shipping_cost)
-            FROM Shipments s2
-            WHERE s2.origin_hub_id = h.hub_id
-        )
-    ) AS second_highest_cost
-FROM Hubs h;
+SELECT *
+FROM Supplier
+WHERE supplier_id = 1;
+
+UPDATE Supplier
+SET supplier_phone = '9998887770'
+WHERE supplier_id = 1;
+
+SELECT *
+FROM Supplier
+WHERE supplier_id = 1;
+
+SELECT *
+FROM Inventory
+WHERE SKU = 'P009';
+
+DELETE FROM Product
+WHERE SKU = 'P009';
+
+SELECT *
+FROM Product
+WHERE SKU = 'P009';
+
+SELECT *
+FROM Inventory
+WHERE SKU = 'P009';
+
+SELECT * FROM Supplier;
+
+SELECT * FROM Product;
+
+SELECT * FROM Inventory;
+
+
+
+
+
 

@@ -1,41 +1,37 @@
-USE BankFundsTransfer;
+SELECT
+    customer_id,
+    UPPER(customer_name) AS customer_name
+FROM customers;
 
-SELECT account_id, account_holder, balance
-FROM Accounts
-WHERE account_id IN (101, 102);
+SELECT
+    customer_id,
+    CONCAT(customer_name, ' - ', city) AS customer_details
+FROM customers;
 
-DROP PROCEDURE IF EXISTS FailedTransfer;
+SELECT
+    order_id,
+    order_date,
+    DATEDIFF(CURDATE(), order_date) AS days_since_order
+FROM orders;
 
-DELIMITER $$
+SELECT
+    order_id,
+    FORMAT(SUM(quantity * unit_price), 2) AS formatted_revenue
+FROM order_items
+GROUP BY order_id;
 
-CREATE PROCEDURE FailedTransfer()
-BEGIN
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-    BEGIN
-        ROLLBACK;
-        SELECT 'Transaction Failed - Rollback Successful' AS Message;
-    END;
+SELECT
+    product_name,
+    ROUND(price, 0) AS rounded_price
+FROM products;
 
-    START TRANSACTION;
 
-    UPDATE Accounts
-    SET balance = balance - 1000
-    WHERE account_id = 101;
 
-    SIGNAL SQLSTATE '45000'
-    SET MESSAGE_TEXT = 'Intentional failure after debit';
 
-    UPDATE Accounts
-    SET balance = balance + 1000
-    WHERE account_id = 102;
 
-    COMMIT;
-END $$
 
-DELIMITER ;
 
-CALL FailedTransfer();
 
-SELECT account_id, account_holder, balance
-FROM Accounts
-WHERE account_id IN (101, 102);
+
+
+
