@@ -1,0 +1,54 @@
+use InsuranceDB
+
+db.customer_communications.insertMany([
+    {
+        communicationId: 1,
+        customer: "Ravi",
+        type: "Complaint",
+        message: "Premium amount is incorrect",
+        status: "Unresolved"
+    },
+    {
+        communicationId: 2,
+        customer: "Priya",
+        type: "Complaint",
+        message: "Claim processing is delayed",
+        status: "Resolved"
+    },
+    {
+        communicationId: 3,
+        customer: "Arun",
+        type: "Complaint",
+        message: "Policy renewal issue",
+        status: "Unresolved"
+    },
+    {
+        communicationId: 4,
+        customer: "Sneha",
+        type: "Enquiry",
+        message: "Need policy details",
+        status: "Unresolved"
+    },
+    {
+        communicationId: 5,
+        customer: "Ravi",
+        type: "Complaint",
+        message: "Unable to download policy",
+        status: "Unresolved"
+    }
+]);
+
+db.createView(
+    "unresolved_complaints",
+    "customer_communications",
+    [
+        {
+            $match: {
+                type: "Complaint",
+                status: "Unresolved"
+            }
+        }
+    ]
+);
+
+db.unresolved_complaints.find();

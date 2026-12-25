@@ -1,0 +1,96 @@
+use TelecomDB
+
+
+db.notification_log.insertMany([
+    {
+        notificationId: 1,
+        subscriberId: 3,
+        message: "Your prepaid balance is below 50. Please recharge.",
+        isRead: false
+    },
+    {
+        notificationId: 2,
+        subscriberId: 3,
+        message: "Recharge reminder",
+        isRead: true
+    },
+    {
+        notificationId: 3,
+        subscriberId: 5,
+        message: "Your prepaid balance is below 50. Please recharge.",
+        isRead: false
+    },
+    {
+        notificationId: 4,
+        subscriberId: 5,
+        message: "Second recharge reminder",
+        isRead: false
+    }
+])
+
+db.createView(
+    "unread_notification_count",
+    "notification_log",
+    [
+        {
+            $match: {
+                isRead: false
+            }
+        },
+        {
+            $group: {
+                _id: "$subscriberId",
+                unreadCount: {
+                    $sum: 1
+                }
+            }
+        }
+    ]
+)
+
+
+
+
+db.createView(
+    "unread_notification_count",
+    "notification_log",
+    [
+        {
+            $match: {
+                isRead: false
+            }
+        },
+        {
+            $group: {
+                _id: "$subscriberId",
+                unreadCount: {
+                    $sum: 1
+                }
+            }
+        }
+    ]
+)
+
+
+
+
+db.unread_notification_count.find()
+
+
+output
+[
+    {
+        _id: 3,
+        unreadCount: 1
+    },
+    {
+        _id: 5,
+        unreadCount: 2
+    }
+]
+
+
+
+
+
+db.getCollectionInfos({name: "unread_notification_count"})

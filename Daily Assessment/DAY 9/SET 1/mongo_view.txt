@@ -1,0 +1,31 @@
+use RetailOrderDB
+
+
+
+db.orders.insertMany([
+    { orderId: 1, customer: "Ravi", status: "Pending", amount: 50000 },
+    { orderId: 2, customer: "Priya", status: "Pending", amount: 800 },
+    { orderId: 3, customer: "Arun", status: "Completed", amount: 10000 },
+    { orderId: 4, customer: "Ravi", status: "Completed", amount: 2000 },
+    { orderId: 5, customer: "Priya", status: "Cancelled", amount: 1500 }
+]);
+
+
+
+
+db.createView(
+    "order_status_summary",
+    "orders",
+    [
+        {
+            $group: {
+                _id: "$status",
+                totalOrders: { $sum: 1 }
+            }
+        }
+    ]
+);
+
+
+
+db.order_status_summary.find();
